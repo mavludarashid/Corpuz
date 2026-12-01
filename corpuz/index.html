@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corpuz</title>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<style>
+@font-face{font-family:Nunito;font-weight:400;src:url(lib/nunito-400.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:600;src:url(lib/nunito-600.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-weight:700;src:url(lib/nunito-700.woff2) format('woff2')}
+:root{--b:#1f5fbf;--b2:#3b82e6;--s:#eef4fd;--l:#d6e4f8;--t:#17294a;--m:#62748f;--sh:0 3px 14px rgba(30,80,160,.09);--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%2390bdf5' stroke-opacity='.28' stroke-width='1.3'%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(0 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(60 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(120 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(180 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(240 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(300 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='0' cy='72' r='4'/%3E%3Ccircle cx='72' cy='0' r='4'/%3E%3Ccircle cx='72' cy='72' r='4'/%3E%3C/g%3E%3C/svg%3E");--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M3 14C2 7 8 2 16 3C11 5 8 9 9 14z' fill='%230a4da2'/%3E%3Cpath d='M45 14C46 7 40 2 32 3C37 5 40 9 39 14z' fill='%2373a9f0'/%3E%3Cg fill='%23fff' stroke='%230a4da2' stroke-width='1'%3E%3Ccircle cx='24' cy='3' r='2'/%3E%3Ccircle cx='24' cy='8' r='2'/%3E%3Ccircle cx='24' cy='13' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.55 Calibri,Nunito,"Segoe UI",system-ui,sans-serif;color:var(--t);background:#f3f7fd;display:flex;min-height:100vh}
+aside{width:268px;flex:none;height:100vh;position:sticky;top:0;background:var(--star),linear-gradient(170deg,#164a9c,#0b2455);color:#fff;display:flex;flex-direction:column;overflow:auto}
+.brand{padding:20px 18px 14px;display:flex;gap:12px;align-items:center}
+.bi{width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.brand b{font-size:26px;line-height:1;letter-spacing:.3px}.c1{color:#fff}.c2{color:#3fe0cf}
+.brand small{display:block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;opacity:.7;margin-top:3px}
+.band{height:16px;background:var(--band) repeat-x}
+.lab{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;padding:14px 20px 6px}
+#nav{padding:0 12px;display:flex;flex-direction:column;gap:5px}
+#nav button{all:unset;cursor:pointer;padding:10px 14px;border-radius:14px;display:flex;gap:12px;align-items:center;color:#dce9fb;border:1px solid transparent}
+#nav button:hover{background:rgba(255,255,255,.1)}
+#nav button.on{background:rgba(255,255,255,.17);color:#fff;font-weight:700;border-color:rgba(255,255,255,.3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#saved{padding:0 12px;display:flex;flex-direction:column;gap:5px}
+.sv{all:unset;cursor:pointer;font-size:13px;background:rgba(255,255,255,.1);border-radius:10px;padding:5px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv:hover{background:rgba(255,255,255,.2)}
+.sum{margin-top:auto;padding:14px 20px;font-size:13px;border-top:1px solid rgba(255,255,255,.15);opacity:.9}
+main{flex:1;min-width:0}
+header{padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:24px;color:var(--b)}
+#chip{background:#fff;border-radius:999px;padding:5px 16px;font-size:14px;color:var(--m);box-shadow:var(--sh)}
+#v{padding:6px 28px 60px;max-width:1040px}
+.mut{color:var(--m);font-size:14.5px;margin:0 0 12px}
+.card{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;box-shadow:var(--sh)}
+.card h3,h3{margin:0 0 6px;color:var(--b);font-size:17px}.card p{margin:4px 0}.card ul{margin:6px 0;padding-left:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+button.p,button.q{font:inherit;border-radius:999px;padding:8px 20px;cursor:pointer;border:1.5px solid var(--b)}
+button.p{background:var(--b);color:#fff}button.p:hover{background:var(--b2)}
+button.q{background:#fff;color:var(--b)}button.q:hover{background:var(--s)}
+input[type=text],input[type=number],select{font:inherit;padding:8px 14px;border:1.5px solid var(--l);border-radius:14px;background:#fff;color:var(--t)}
+input[type=text]{flex:1;min-width:240px}input[type=number]{width:96px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px dashed var(--b2);border-radius:26px;padding:40px 16px;cursor:pointer;text-align:center;color:var(--b);background:#fff var(--star)}
+.drop:hover,.drop.h{background-color:#e8f1fd}.drop span{color:var(--m);font-size:14px}
+.note{background:#fff;border-radius:16px;box-shadow:var(--sh);border-left:5px solid var(--b2);padding:11px 16px;margin:14px 0}
+.err{color:#c0392b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.k{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:12px 14px}
+.k b{display:block;font-size:24px;color:var(--b)}.k small{color:var(--m)}
+.sc{max-height:420px;overflow:auto;border-radius:16px;background:#fff;box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{background:#e4eefc;color:var(--b);position:sticky;top:0;text-align:left;padding:8px 12px}
+td{border-top:1px solid #eaf1fb;padding:6px 12px}
+code{background:var(--s);padding:1px 8px;border-radius:8px}
+.hit{background:#fff;border-radius:20px;box-shadow:var(--sh);margin:14px 0;overflow:hidden}
+.hh{display:flex;gap:12px;align-items:center;padding:12px 18px;color:var(--b)}.hh b{display:block;color:var(--t)}.hh small{color:var(--m)}
+.hb{padding:12px 20px 16px;border-top:1px solid #eaf1fb;font-size:17px;background:#fafcff}
+.hf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 18px;border-top:1px solid #eaf1fb;font-size:13px;color:var(--m)}
+.t{all:unset;cursor:pointer;font-weight:700;color:var(--t);padding:3px 10px;border-radius:999px}.t:hover{background:var(--s)}
+.cx{padding:10px 20px 14px;color:var(--m);font-size:15px;border-top:1px dashed var(--l)}
+mark{background:#d6e8ff;border:1px solid #9ec5fb;padding:0 5px;border-radius:8px;font-weight:700;color:#0e3d85}
+.logo2 .c2{color:#14b8a6}.logo2 .c1{color:var(--b)}
+@media(max-width:820px){body{display:block}aside{width:auto;height:auto;position:static}#nav{flex-direction:row;overflow:auto}#nav button{white-space:nowrap}.sum,.lab,#saved{display:none}#v{padding:6px 16px 40px}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <div class="bi"><svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(0 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(60 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(120 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(180 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(240 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(300 32 32)"/><circle cx="32" cy="32" r="5" fill="#3fe0cf" stroke="none"/></svg></div>
+    <div><b class="logo"><span class="c1">Corp</span><span class="c2">uz</span></b><small>Oʻzbek matn korpusi</small></div>
+  </div>
+  <div class="band"></div>
+  <div id="nav"></div>
+  <div class="lab">Saqlangan soʻrovlar</div><div id="saved"></div>
+  <div class="sum" id="sum">Korpus yuklanmagan</div>
+</aside>
+<main>
+  <div class="band"></div>
+  <header><h1 id="ttl">Korpus yuklash</h1><span id="chip">Korpus yuklanmagan</span></header>
+  <div id="v"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),OG='\u02bb',TU='\u02bc',fmt=n=>Number(n).toLocaleString('ru-RU');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const AP="'\u2018\u2019`\u00b4\u02bb\u02bc\u02b9\u2032";
+const reOG=new RegExp('([oOgG])['+AP+']','g'),reTU=new RegExp('(?<=[A-Za-z])['+AP+'](?=[A-Za-z])','g');
+const norm=s=>s.replace(reOG,'$1\x01').replace(reTU,TU).replace(/\x01/g,OG);
+const tok=s=>norm(s).toLowerCase().match(/\p{L}+/gu)||[];
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+let C=null,LM=null,REV=null,DIC=null;
+
+/* ---------- korpus ---------- */
+async function readFiles(files){
+  const docs=[];
+  for(const f of files){
+    if(/\.zip$/i.test(f.name)){
+      const z=await JSZip.loadAsync(f);
+      for(const n of Object.keys(z.files)){const e=z.files[n];
+        if(!e.dir&&/\.txt$/i.test(n)&&!n.includes('__MACOSX'))docs.push([n.split('/').pop(),await e.async('string')]);}
+    }else if(/\.txt$/i.test(f.name))docs.push([f.name,await f.text()]);
+  }
+  return docs;
+}
+function build(docs){
+  const c={names:[],units:[],du:[],lines:[],tf:[],freq:new Map(),p:new Map(),cap:new Map(),N:0};
+  docs.forEach(([name,text],di)=>{
+    c.names.push(name);const tf=new Map(),du=[];let ls=0,no=0;
+    for(const line of text.split(/\r?\n/)){
+      const l=line.trim();if(!l)continue;ls++;
+      for(let s of l.split(/(?<=[.?!])\s+/)){
+        s=s.trim();const t=tok(s);if(!t.length)continue;no++;
+        (norm(s).match(/\p{L}+/gu)||[]).forEach((w,i)=>{if(i>0){const lw=w.toLowerCase();let a=c.cap.get(lw);if(!a)c.cap.set(lw,a=[0,0]);a[1]++;if(w[0]!==lw[0])a[0]++;}});
+        const u=c.units.length;c.units.push({d:di,no,t,x:norm(s),id:u});du.push(u);
+        t.forEach((w,i)=>{tf.set(w,(tf.get(w)||0)+1);let m=c.p.get(w);if(!m)c.p.set(w,m=new Map());let a=m.get(u);if(!a)m.set(u,a=[]);a.push(i);});
+      }
+    }
+    c.lines.push(ls);c.tf.push(tf);c.du.push(du);
+    tf.forEach((v,w)=>{c.freq.set(w,(c.freq.get(w)||0)+v);c.N+=v;});
+  });
+  return c;
+}
+function chip(){$('chip').textContent=C?`${C.names.length} hujjat · ${fmt(C.N)} soʻz`:'Korpus yuklanmagan';$('sum').innerHTML=C?`<b>${fmt(C.names.length)}</b> hujjat · <b>${fmt(C.units.length)}</b> gap<br><b>${fmt(C.N)}</b> token · <b>${fmt(C.freq.size)}</b> lugʻat shakli`:'Korpus yuklanmagan';}
+const sortedFreq=()=>[...C.freq].sort((a,b)=>b[1]-a[1]||cmp(a[0],b[0]));
+
+/* ---------- lemmatizator ---------- */
+const SAFE=new Set('larning lardan larni larga larda lari lar ning dan ni ga qa ka da imiz ingiz miz ngiz'.split(' '));
+const VS=new Set('moqda yapti ayotgan yotgan ydi adi di ti gan kan qan moq k ma aman asan yman ysan'.split(' '));
+const OTH='dagi gacha ing im si i m ng man san dir moqda yapti ayotgan yotgan ayotir yotir gan kan qan ydi adi di ti ib sin gin sa sam sang mas ma k ay aylik moq aman asan amiz yman ysan ymiz'.split(' ');
+const SUF=[...new Set([...SAFE,...OTH])].sort((a,b)=>b.length-a.length||cmp(a,b));
+const TENSE=new Set('di ti ydi adi gan kan qan moqda yapti yotir ayotir sa sin gin mas sam sang'.split(' '));
+function cands(w){
+  const res=[];let fr=[[w,[]]];
+  for(let r=0;r<4;r++){const nw=[];
+    for(const [st,ch] of fr)for(const sf of SUF){
+      if(!st.endsWith(sf)||st.length-sf.length<2)continue;
+      if(sf==='ma'&&(!ch.length||!TENSE.has(ch[ch.length-1])))continue;
+      const rest=st.slice(0,-sf.length);
+      if(sf==='k'&&!/(di|ti)$/.test(rest))continue;
+      nw.push([rest,ch.concat(sf)]);
+    }
+    res.push(...nw);fr=nw;}
+  return res;
+}
+function makeLem(freq,dic){
+  const cache=new Map();
+  const an=w=>{if(!cache.has(w))cache.set(w,an0(w));return cache.get(w);};
+  const an0=w=>{
+    if((dic&&dic.has(w))||w.length<4)return[w,[]];
+    const cs=cands(w);
+    if(dic&&dic.size){const ok=cs.filter(x=>dic.has(x[0]));
+      if(ok.length){ok.sort((a,b)=>b[0].length-a[0].length||a[1].length-b[1].length);return ok[0];}}
+    const wf=freq.get(w)||0;let best=null;
+    for(const [s,c] of cs){const f=freq.get(s)||0;
+      if(f>0&&s.length>=3&&f>=wf*.5&&(!best||f>best[0]||(f===best[0]&&-c.length>best[1])))best=[f,-c.length,s,c];}
+    if(best){let s=best[2],c=best[3];
+      if(s.endsWith('lar')&&s.length-3>=3){s=s.slice(0,-3);c=c.concat('lar');}
+      if(s.length>=4&&s!==w){const r=an(s);s=r[0];c=c.concat(r[1]);}
+      return[s,c];}
+    const sf=cs.filter(([s,c])=>s.length>=3&&c.every(x=>SAFE.has(x)||VS.has(x)));
+    if(sf.length){sf.sort((a,b)=>b[1].length-a[1].length);return sf[0];}
+    return[w,[]];
+  };
+  return{an,lem:w=>an(w)[0]};
+}
+const lm=()=>LM||(LM=makeLem(C.freq,DIC));
+const VERBAL=new Set('moqda yapti ayotgan yotgan ayotir yotir gan kan qan ydi adi di ti ib sin gin sa sam sang mas ma aylik ay moq aman asan amiz yman ysan ymiz k'.split(' '));
+const isProp=w=>{const a=C.cap.get(w);return !!a&&a[0]>=1&&a[0]/a[1]>=.6;};
+function lemOut(w){const [s,ch]=lm().an(w),P=isProp(w)||isProp(s)||[...(rev().get(s)||[])].some(isProp);let l=!P&&ch.some(x=>VERBAL.has(x))?s+'moq':s;
+  return P?l[0].toUpperCase()+l.slice(1):l;}
+function rev(){if(!REV){REV=new Map();const L=lm();C.freq.forEach((_,w)=>{const l=L.lem(w);if(!REV.has(l))REV.set(l,new Set());REV.get(l).add(w);});}return REV;}
+const forms=w=>{const l=lm().lem(w);return[...new Set([...(rev().get(l)||[]),w,l])];};
+
+/* ---------- hisoblashlar ---------- */
+function lugatRows(){
+  const df=new Map();C.tf.forEach(t=>t.forEach((_,w)=>df.set(w,(df.get(w)||0)+1)));
+  return sortedFreq().map((x,i)=>[i+1,x[0],x[1],+(x[1]*100/C.N).toFixed(4),df.get(x[0])]);
+}
+function ngramRows(n,min){
+  const m=new Map();
+  for(const u of C.units){const t=u.t;for(let i=0;i+n<=t.length;i++){const g=t.slice(i,i+n).join(' ');m.set(g,(m.get(g)||0)+1);}}
+  let tot=0;m.forEach(v=>tot+=v);
+  return[...m].filter(x=>x[1]>=min).sort((a,b)=>b[1]-a[1]||cmp(a[0],b[0])).map((x,i)=>[i+1,x[0],x[1],+(x[1]*100/tot).toFixed(5)]);
+}
+function lemRows(){
+  const L=lm(),r1=[],ag=new Map();
+  for(const [w,f] of sortedFreq()){const [,ch]=L.an(w),l=lemOut(w);
+    r1.push([w,l,f,ch.slice().reverse().map(s=>'-'+s).join(' ')]);
+    const a=ag.get(l)||[0,[]];a[0]+=f;a[1].push([w,f]);ag.set(l,a);}
+  const r2=[...ag].sort((a,b)=>b[1][0]-a[1][0]||cmp(a[0],b[0])).map(([l,[t,fs]],i)=>
+    [i+1,l,t,fs.length,fs.sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]).join(', ')]);
+  return[r1,r2];
+}
+function tfidfRows(top,smooth){
+  const N=C.names.length,df=new Map(),rows=[];
+  C.tf.forEach(t=>t.forEach((_,w)=>df.set(w,(df.get(w)||0)+1)));
+  C.tf.forEach((tf,di)=>{let tot=0;tf.forEach(v=>tot+=v);const it=[];
+    tf.forEach((n,w)=>{const d=df.get(w),idf=smooth?Math.log((N+1)/(d+1))+1:Math.log(N/d);it.push([w,n,n/tot,d,idf,n/tot*idf]);});
+    it.sort((a,b)=>b[5]-a[5]||cmp(a[0],b[0]));
+    (top?it.slice(0,top):it).forEach((x,i)=>rows.push([C.names[di],i+1,x[0],x[1],+x[2].toFixed(6),x[3],+x[4].toFixed(6),+x[5].toFixed(6)]));});
+  return rows;
+}
+function stats(){
+  const hap=[...C.freq.values()].filter(v=>v===1).length;let cl=0;C.freq.forEach((v,w)=>cl+=w.length*v);
+  return{hujjat:C.names.length,qator:C.lines.reduce((a,b)=>a+b,0),gap:C.units.length,soz:C.N,noyob:C.freq.size,hapax:hap,
+    gl:+(C.N/C.units.length||0).toFixed(2),sl:+(cl/C.N||0).toFixed(2),
+    per:C.names.map((n,i)=>[i+1,n,C.lines[i],C.du[i].length,[...C.tf[i].values()].reduce((a,b)=>a+b,0),C.tf[i].size])};
+}
+
+/* ---------- mantiqiy qidiruv ---------- */
+function parse(q,L){
+  const T=q.match(/"[^"]*"|\(|\)|[^\s()"]+/g)||[];let p=0;
+  const pk=()=>T[p],tk=()=>T[p++],op=(t,n)=>t&&t.toUpperCase()===n,ex=w=>L?forms(w):[w];
+  function atom(){const t=pk();if(t===undefined)throw'Ifoda toʻliq emas: soʻz kutilgan edi';
+    if(t==='('){tk();const n=or();if(pk()!==')')throw'Qavs yopilmagan';tk();return n;}
+    if(t===')')throw'Ortiqcha ")" qavs';tk();
+    const w=tok(t[0]==='"'?t.slice(1,-1):t);if(!w.length)return['e'];
+    return w.length===1?['l',['t',ex(w[0])]]:['l',['p',w.map(ex)]];}
+  function near(){const a=atom(),t=pk();let m;
+    if(t&&(m=/^near(?:\/(\d+))?$/i.exec(t))){tk();const b=atom();
+      if(a[0]!=='l'||b[0]!=='l')throw'NEAR faqat soʻz yoki ibora bilan ishlaydi';return['n',a[1],b[1],+(m[1]||5)];}
+    return a;}
+  function not(){if(op(pk(),'NOT')){tk();return['!',not()];}return near();}
+  function and(){let n=not();for(;;){const t=pk();if(t===undefined||t===')'||op(t,'OR'))break;if(op(t,'AND'))tk();n=['&',n,not()];}return n;}
+  function or(){let n=and();while(op(pk(),'OR')){tk();n=['|',n,and()];}return n;}
+  if(!T.length)throw'Qidiruv ifodasi boʻsh';
+  const n=or();if(p<T.length)throw'Ifodani tushunib boʻlmadi';return n;
+}
+function search(q,scope,L){
+  const root=parse(q,L),hl=new Set(),doc=scope==='doc';
+  const uni=new Set(doc?C.names.keys():C.units.keys());
+  const cv=s=>doc?new Set([...s].map(u=>C.units[u].d)):s;
+  const us=fs=>{const s=new Set();fs.forEach(f=>{const m=C.p.get(f);if(m)m.forEach((_,u)=>s.add(u));});return s;};
+  const at=(f,u)=>{const m=C.p.get(f);return m&&m.get(u)||[];};
+  const pos=(lf,u)=>{
+    if(lf[0]==='t'){const s=new Set();lf[1].forEach(f=>at(f,u).forEach(x=>s.add(x)));return s;}
+    const ws=lf[1],st=new Set();ws[0].forEach(f=>at(f,u).forEach(x=>st.add(x)));
+    return new Set([...st].filter(x=>ws.slice(1).every((fs,i)=>fs.some(f=>at(f,u).includes(x+i+1)))));};
+  const lu=lf=>{if(lf[0]==='t')return us(lf[1]);let r=null;
+    for(const fs of lf[1]){const s=us(fs);r=r?new Set([...r].filter(x=>s.has(x))):s;}
+    return new Set([...r].filter(u=>pos(lf,u).size));};
+  const lfs=lf=>lf[0]==='t'?lf[1]:lf[1].flat();
+  const ev=(n,col=true)=>{
+    switch(n[0]){
+      case'e':return new Set(uni);
+      case'l':if(col)lfs(n[1]).forEach(x=>hl.add(x));return cv(lu(n[1]));
+      case'n':{if(col)lfs(n[1]).concat(lfs(n[2])).forEach(x=>hl.add(x));
+        const B=lu(n[2]),r=new Set();
+        for(const u of lu(n[1]))if(B.has(u)){const pa=[...pos(n[1],u)],pb=[...pos(n[2],u)];
+          if(pa.some(x=>pb.some(y=>x!==y&&Math.abs(x-y)<=n[3])))r.add(u);}
+        return cv(r);}
+      case'!':{const s=ev(n[1],false);return new Set([...uni].filter(x=>!s.has(x)));}
+      default:{const a=ev(n[1],col),b=ev(n[2],col);
+        return n[0]==='&'?new Set([...a].filter(x=>b.has(x))):new Set([...a,...b]);}
+    }};
+  const res=ev(root),hits=[];
+  if(doc){const hu=us([...hl]);
+    for(const d of [...res].sort((a,b)=>a-b)){let sh=C.du[d].filter(u=>hu.has(u)).slice(0,3);if(!sh.length)sh=C.du[d].slice(0,1);
+      sh.forEach(u=>hits.push(C.units[u]));if(hits.length>=200)break;}
+  }else[...res].sort((a,b)=>a-b).slice(0,200).forEach(u=>hits.push(C.units[u]));
+  return{n:res.size,doc,hits,terms:[...hl].sort((a,b)=>b.length-a.length)};
+}
+function hlight(text,terms){
+  const t=esc(text);if(!terms.length)return t;
+  const alt=terms.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  try{return t.replace(new RegExp('(?<![\\p{L}])('+alt+')(?![\\p{L}])','giu'),(m,a)=>'<mark title="lemma: '+esc(lm().lem(a.toLowerCase()))+'">'+a+'</mark>');}catch(e){return t;}
+}
+
+/* ---------- Excel ---------- */
+function xl(file,sheets){
+  const wb=XLSX.utils.book_new();
+  sheets.forEach(([t,h,r])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([h].concat(r.slice(0,1048000))),t.slice(0,31)));
+  XLSX.writeFile(wb,file);
+}
+const H={lugat:['№','Soʻz','Chastota','Foiz (%)','Hujjatlar soni'],ngram:n=>['№',n+'-gram','Chastota','Foiz (%)'],
+  lem1:['Soʻz','Lemma','Chastota','Qoʻshimchalar'],lem2:['№','Lemma','Jami','Shakllar soni','Shakllar (eng koʻp 10 ta)'],
+  tf:['Hujjat','№','Soʻz','Chastota','TF','DF','IDF','TF-IDF']};
+const tbl=(h,r,max=200)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+
+  r.slice(0,max).map(a=>'<tr>'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></div>'+
+  (r.length>max?`<p class="mut">Birinchi ${max} ta qator koʻrsatildi (jami ${fmt(r.length)}). Toʻliq natija — Excelda.</p>`:'');
+const need=()=>C?'':'<div class="note">Avval <b>Korpus yuklash</b> boʻlimida fayllarni yuklang.</div>';
+
+/* ---------- sahifalar ---------- */
+const TITLES={korpus:'Korpus yuklash',stat:'Korpus statistikasi',lugat:'Chastotali lugʻat',ngram:'N-gram',lemma:'Lemmatizator',tfidf:'TF-IDF',qidiruv:'Mantiqiy qidiruv',yoriq:'Yoʻriqnoma',haqida:'Corpuz haqida'};
+const V={},I={};
+V.korpus=()=>`<p class="mut">Bir nechta <code>.txt</code> fayl yoki <code>.txt</code> fayllar solingan bitta <code>.zip</code> tanlang.</p>
+<label class="drop" id="drop"><input type="file" id="fl" multiple accept=".txt,.zip" hidden><b>Fayllarni shu yerga tashlang</b><span>yoki bosib tanlang</span></label>
+<div class="note" id="st">${C?`Yuklangan: ${C.names.length} ta hujjat, ${fmt(C.N)} ta soʻz, ${fmt(C.freq.size)} ta noyob soʻz.`:'Hali korpus yuklanmagan.'}</div>`;
+I.korpus=()=>{
+  const d=$('drop'),f=$('fl');
+  const go=async files=>{$('st').textContent='Oʻqilmoqda…';
+    try{const docs=await readFiles(files);if(!docs.length){$('st').innerHTML='<span class="err">TXT fayl topilmadi.</span>';return;}
+      C=build(docs);LM=REV=null;chip();
+      $('st').innerHTML=`Tayyor: ${C.names.length} ta hujjat, ${fmt(C.N)} ta soʻz, ${fmt(C.freq.size)} ta noyob soʻz. Endi chap paneldan kerakli boʻlimni tanlang.`;
+    }catch(e){$('st').innerHTML='<span class="err">Faylni oʻqib boʻlmadi: '+esc(e.message||e)+'</span>';}};
+  f.onchange=()=>go([...f.files]);
+  d.ondragover=e=>{e.preventDefault();d.classList.add('h');};d.ondragleave=()=>d.classList.remove('h');
+  d.ondrop=e=>{e.preventDefault();d.classList.remove('h');go([...e.dataTransfer.files]);};
+};
+V.stat=()=>{if(!C)return need();const s=stats(),k=[['Hujjat',s.hujjat],['Qator',s.qator],['Gap',s.gap],['Soʻz (token)',s.soz],['Noyob soʻz',s.noyob],['1 marta uchragan',s.hapax],['Oʻrt. gap (soʻz)',s.gl],['Oʻrt. soʻz (harf)',s.sl]];
+  return `<div class="grid">${k.map(x=>`<div class="k"><b>${fmt(x[1])}</b><small>${x[0]}</small></div>`).join('')}</div>
+  <h3>Hujjatlar boʻyicha</h3>${tbl(['№','Fayl','Qator','Gap','Soʻz','Noyob'],s.per)}
+  <div class="row"><button class="p" onclick="dlStat()">Excelga yuklab olish</button></div>`;};
+function dlStat(){const s=stats();xl('statistika.xlsx',[['Umumiy',['Koʻrsatkich','Qiymat'],[['Hujjatlar',s.hujjat],['Qatorlar',s.qator],['Gaplar',s.gap],['Soʻzlar (token)',s.soz],['Noyob soʻzlar',s.noyob],['Hapax',s.hapax],['Oʻrt. gap uzunligi',s.gl],['Oʻrt. soʻz uzunligi',s.sl]]],['Hujjatlar',['№','Fayl','Qator','Gap','Soʻz','Noyob'],s.per]]);}
+V.lugat=()=>C?`<p class="mut">Korpusdagi barcha soʻzlar chastotasi boʻyicha tartiblangan.</p>${tbl(H.lugat,lugatRows(),300)}
+  <div class="row"><button class="p" onclick="xl('chastotali_lugat.xlsx',[['Lugʻat',H.lugat,lugatRows()]])">Excelga yuklab olish</button></div>`:need();
+V.ngram=()=>C?`<div class="row"><label>N: <select id="ng">${[1,2,3,4,5,6,7].map(n=>`<option>${n}</option>`).join('')}</select></label>
+  <label>Eng kam chastota: <input type="number" id="nm" value="1" min="1"></label>
+  <button class="p" onclick="runNg()">Hisoblash</button><button class="q" onclick="dlNgAll()">1–7 hammasini Excelga</button></div><div id="out"></div>`:need();
+function runNg(){const n=+$('ng').value,m=+$('nm').value||1,r=ngramRows(n,m);
+  $('out').innerHTML=tbl(H.ngram(n),r,300)+`<div class="row"><button class="p" id="dn">Excelga yuklab olish</button></div>`;
+  $('dn').onclick=()=>xl(`ngram_${n}.xlsx`,[[n+'-gram',H.ngram(n),r]]);}
+function dlNgAll(){const m=+$('nm').value||1;xl('ngram_1-7.xlsx',[1,2,3,4,5,6,7].map(n=>[n+'-gram',H.ngram(n),ngramRows(n,m)]));}
+V.lemma=()=>C?`<p class="mut">Qoʻshimchalar ajratilib, lemma topiladi: fe’llar <b>-moq</b> shaklida, atoqli otlar (NER) bosh harf bilan beriladi. Ixtiyoriy: lemma lugʻati (<code>.txt</code>, har qatorda bitta soʻz) aniqlikni oshiradi.</p>
+  <div class="row"><input type="file" id="dic" accept=".txt"><button class="q" onclick="setDic()">Lugʻatni ulash</button><span id="dm" class="mut"></span></div>
+  <div class="row"><button class="p" onclick="runLem()">Lemmatizatsiya qilish</button></div><div id="out"></div>`:need();
+async function setDic(){const f=$('dic').files[0];if(!f){$('dm').textContent='Avval fayl tanlang';return;}
+  DIC=new Set((await f.text()).split(/\r?\n/).map(x=>norm(x.trim().toLowerCase())).filter(Boolean));LM=REV=null;$('dm').textContent=`Ulandi: ${fmt(DIC.size)} ta soʻz`;}
+function runLem(){const [r1,r2]=lemRows();
+  $('out').innerHTML=`<h3>Soʻz → lemma</h3>${tbl(H.lem1,r1,300)}<h3>Lemmalar chastotasi</h3>${tbl(H.lem2,r2,200)}<div class="row"><button class="p" id="dn">Excelga yuklab olish</button></div>`;
+  $('dn').onclick=()=>xl('lemmatizatsiya.xlsx',[['Lemmatizatsiya',H.lem1,r1],['Lemma lugʻati',H.lem2,r2]]);}
+V.tfidf=()=>C?`<div class="row"><label>Har hujjatdan eng yuqori: <input type="number" id="tt" value="50" min="0"></label>
+  <label>IDF: <select id="ts"><option value="0">klassik ln(N/df)</option><option value="1">silliq ln((N+1)/(df+1))+1</option></select></label>
+  <button class="p" onclick="runTf()">Hisoblash</button></div><p class="mut">0 kiritilsa — hujjatdagi barcha soʻzlar chiqadi. Hujjat bitta boʻlsa klassik IDF nolga teng boʻladi — silliq variantni tanlang.</p><div id="out"></div>`:need();
+function runTf(){const t=+$('tt').value||0,s=$('ts').value==='1',r=tfidfRows(t,s);
+  $('out').innerHTML=tbl(H.tf,r,300)+`<div class="row"><button class="p" id="dn">Excelga yuklab olish</button></div>`;
+  $('dn').onclick=()=>xl('tfidf.xlsx',[['TF-IDF',H.tf,r],['Formula',['Belgi','Taʼrif'],[['TF','soʻzning hujjatdagi chastotasi / hujjatdagi jami soʻzlar'],['IDF',s?'ln((N+1)/(df+1)) + 1':'ln(N / df)'],['TF-IDF','TF × IDF'],['N',C.names.length]]]]);}
+V.qidiruv=()=>C?`<p class="mut">Operatorlar: <code>AND</code> <code>OR</code> <code>NOT</code>, qavs <code>( )</code>, ibora <code>"toʻgʻri yoʻl"</code>, yaqinlik <code>kitob NEAR/3 oʻqidi</code>. Masalan: <code>(olma OR nok) AND NOT shakar</code></p>
+  <div class="row"><input type="text" id="q" placeholder="Qidiruv ifodasi"><select id="sc"><option value="gap">Gap boʻyicha</option><option value="doc">Hujjat boʻyicha</option></select>
+  <label><input type="checkbox" id="lc"> Lemma boʻyicha</label><button class="p" onclick="runQ()">Qidirish</button></div><div id="qm" class="mut"></div><div id="out"></div>`:need();
+I.qidiruv=()=>{const q=$('q');if(q)q.onkeydown=e=>{if(e.key==='Enter')runQ();};};
+function runQ(){const q=$('q').value.trim();if(!q){$('qm').innerHTML='<span class="err">Qidiruv ifodasini kiriting</span>';return;}
+  try{const r=search(q,$('sc').value,$('lc').checked);
+    $('qm').textContent=`Topildi: ${fmt(r.n)} ta ${r.doc?'hujjat':'gap'}`+(!r.doc&&r.n>r.hits.length?` (birinchi ${r.hits.length} tasi koʻrsatilgan)`:'');
+    saveQ(q);$('out').innerHTML=r.hits.map(h=>`<div class="hit"><div class="hh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg><div><b>${esc(C.names[h.d])}</b><small>${h.no}-gap</small></div></div><div class="hb">${hlight(h.x,r.terms)}</div><div class="hf"><span>Soʻz ustiga olib boring — lemma koʻrinadi</span><span><button class="t" onclick="ctx(this,${h.id})">Kontekst</button><button class="t" onclick="cp(this)">Nusxa</button></span></div><div class="cx" hidden></div></div>`).join('');
+  }catch(e){$('qm').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';$('out').innerHTML='';}}
+
+V.yoriq=()=>`<p class="mut">Corpuz bilan ishlash uch bosqichdan iborat: korpusni yuklang, chap paneldan boʻlimni tanlang, natijani koʻring yoki Excelga yuklab oling.</p>
+<div class="card"><h3>1. Korpusni yuklash</h3><p><b>Korpus yuklash</b> boʻlimida bir nechta <code>.txt</code> faylni yoki ular solingan bitta <code>.zip</code> faylni sudrab tashlang (yoki bosib tanlang). Fayllar lotin yozuvidagi oʻzbekcha matn va UTF-8 kodlashda boʻlishi kerak. Yuklangach, yuqori oʻng burchakda hujjat va soʻzlar soni chiqadi.</p></div>
+<div class="card"><h3>2. Statistika va chastotali lugʻat</h3><p><b>Statistika</b> — hujjat, qator, gap, soʻz va noyob soʻzlar soni, har bir fayl boʻyicha jadval. <b>Chastotali lugʻat</b> — barcha soʻzlar chastotasi, foizi va nechta hujjatda uchrashi.</p></div>
+<div class="card"><h3>3. N-gram</h3><p>N qiymatini (1–7) va eng kam chastotani tanlab <b>Hisoblash</b> ni bosing. Soʻz birikmalari gap chegarasidan oʻtmaydi. <b>1–7 hammasini Excelga</b> tugmasi yetti varaqli fayl beradi.</p></div>
+<div class="card"><h3>4. Lemmatizator</h3><p>Soʻzlardan qoʻshimchalar ajratilib, lemma topiladi. Natija ikki jadvalda: soʻz → lemma va lemmalar chastotasi. Aniqlikni oshirish uchun lemma lugʻatini (<code>.txt</code>, har qatorda bitta soʻz) ulashingiz mumkin.</p></div>
+<div class="card"><h3>5. TF-IDF</h3><p>Har bir hujjat uchun eng muhim soʻzlar hisoblanadi. “Eng yuqori” maydoniga nechta soʻz kerakligini yozing (0 — hammasi). Hujjat bitta boʻlsa, <b>silliq</b> IDF ni tanlang.</p></div>
+<div class="card"><h3>6. Mantiqiy qidiruv</h3><p>Qidiruv ifodasini yozing; natijada topilgan gaplar va soʻzlar belgilab koʻrsatiladi. <b>Gap boʻyicha</b> yoki <b>Hujjat boʻyicha</b> qidirish mumkin. <b>Lemma boʻyicha</b> belgilansa, soʻzning barcha shakllari qidiriladi (kitob → kitobni, kitoblarimiz...).</p>
+<div class="sc"><table><tr><th>Ifoda</th><th>Maʼnosi</th></tr>
+<tr><td><code>olma AND nok</code></td><td>ikkalasi ham bor</td></tr>
+<tr><td><code>olma OR nok</code></td><td>kamida bittasi bor</td></tr>
+<tr><td><code>olma NOT nok</code></td><td>olma bor, nok yoʻq</td></tr>
+<tr><td><code>"toʻgʻri yoʻl"</code></td><td>aynan shu ibora</td></tr>
+<tr><td><code>kitob NEAR/3 oʻqidi</code></td><td>bir-biridan 3 soʻz ichida</td></tr>
+<tr><td><code>(olma OR nok) AND NOT shakar</code></td><td>qavs bilan guruhlash</td></tr></table></div></div>
+<div class="note">Maslahat: katta korpus bilan Chrome yoki Edge brauzeri qulayroq. Excel fayl yuklab olinmasa, brauzer sozlamalarida yuklab olishga ruxsat berilganini tekshiring.</div>`;
+V.haqida=()=>`<div class="card"><h3><span class="logo2"><b class="logo"><span class="c1">Corp</span><span class="c2">uz</span></b></span> nima?</h3>
+<p>Corpuz — oʻzbek tili matn korpuslarini tahlil qilish uchun brauzerda ishlaydigan bepul vosita. Korpusni yuklaysiz, Corpuz esa lingvistik hisob-kitoblarni bajaradi va natijani jadval hamda Excel faylda beradi.</p></div>
+<div class="card"><h3>Imkoniyatlar</h3><ul><li>korpus statistikasi</li><li>chastotali lugʻat</li><li>1–7 gramli n-gramlar</li><li>qoidaga asoslangan lemmatizator</li><li>TF-IDF</li><li>mantiqiy qidiruv: AND, OR, NOT, ibora, NEAR/k, lemma boʻyicha</li></ul></div>
+<div class="card"><h3>Maxfiylik</h3><p>Barcha hisob-kitob sizning brauzeringizda bajariladi. Yuklangan fayllar serverga yuborilmaydi va saqlanmaydi: sahifani yopsangiz, korpus xotiradan oʻchadi.</p></div>
+<div class="card"><h3>Cheklovlar</h3><ul><li>Lemmatizator qoʻshimchalar qoidalari va korpus chastotasiga tayanadi, shuning uchun natijani tekshirib koʻrish tavsiya etiladi.</li><li>Juda katta korpuslarda (yuz minglab gap) hisoblash sekinlashishi mumkin: bu brauzer xotirasi bilan bogʻliq.</li><li>Matn lotin yozuvida boʻlishi kerak.</li></ul></div>
+<div class="card"><h3>Texnik maʼlumot</h3><p>Sof HTML va JavaScript. Excel fayllar uchun SheetJS, ZIP oʻqish uchun JSZip kutubxonalari ishlatilgan.</p></div>`;
+
+function show(v){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('ttl').textContent=TITLES[v];$('v').innerHTML=V[v]();if(I[v])I[v]();
+}
+
+const SAVED=[];
+function saveQ(q){const i=SAVED.indexOf(q);if(i>=0)SAVED.splice(i,1);SAVED.unshift(q);SAVED.length=Math.min(SAVED.length,6);
+  $('saved').innerHTML=SAVED.map((x,i)=>`<button class="sv" onclick="useQ(${i})">${esc(x)}</button>`).join('');}
+function useQ(i){show('qidiruv');$('q').value=SAVED[i];runQ();}
+function ctx(b,id){const box=b.closest('.hit').querySelector('.cx'),u=C.units[id];
+  if(!box.hidden){box.hidden=true;return;}
+  const side=k=>{const o=C.units[id+k];return o&&o.d===u.d?`<div>${esc(o.x)}</div>`:'';};
+  box.innerHTML=side(-1)+side(1)||'Qoʻshni gaplar yoʻq';box.hidden=false;}
+function cp(b){const t=b.closest('.hit').querySelector('.hb').textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Nusxalandi';setTimeout(()=>b.textContent='Nusxa',1200)}).catch(()=>{});}
+const IC={korpus:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+stat:'<path d="M5 20V11M12 20V5M19 20v-6"/>',lugat:'<path d="M5 6h14M5 12h14M5 18h9"/>',
+ngram:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+lemma:'<path d="M20 4C9 4 5 8 5 14c0 3 2 6 6 6 6 0 9-5 9-16zM4 21c2-5 5-8 9-10"/>',
+tfidf:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
+qidiruv:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+yoriq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
+haqida:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'};
+$('nav').innerHTML=[['Asosiy',['korpus','stat','lugat','ngram','lemma','tfidf','qidiruv']],['Yordam',['yoriq','haqida']]].map(([l,a])=>
+  `<div class="lab" style="padding-left:8px">${l}</div>`+a.map(v=>`<button data-v="${v}"><svg class="ic" viewBox="0 0 24 24">${IC[v]}</svg>${TITLES[v]}</button>`).join('')).join('');
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+show('korpus');
+</script>
+</body>
+</html>
