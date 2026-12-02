@@ -10,10 +10,11 @@
 @font-face{font-family:Nunito;font-weight:400;src:url(lib/nunito-400.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:600;src:url(lib/nunito-600.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:700;src:url(lib/nunito-700.woff2) format('woff2')}
-:root{--b:#1f5fbf;--b2:#3b82e6;--s:#eef4fd;--l:#d6e4f8;--t:#17294a;--m:#62748f;--sh:0 3px 14px rgba(30,80,160,.09);--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%2390bdf5' stroke-opacity='.28' stroke-width='1.3'%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(0 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(60 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(120 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(180 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(240 36 36)'/%3E%3Cellipse cx='36' cy='23' rx='7' ry='13' transform='rotate(300 36 36)'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='0' cy='72' r='4'/%3E%3Ccircle cx='72' cy='0' r='4'/%3E%3Ccircle cx='72' cy='72' r='4'/%3E%3C/g%3E%3C/svg%3E");--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M3 14C2 7 8 2 16 3C11 5 8 9 9 14z' fill='%230a4da2'/%3E%3Cpath d='M45 14C46 7 40 2 32 3C37 5 40 9 39 14z' fill='%2373a9f0'/%3E%3Cg fill='%23fff' stroke='%230a4da2' stroke-width='1'%3E%3Ccircle cx='24' cy='3' r='2'/%3E%3Ccircle cx='24' cy='8' r='2'/%3E%3Ccircle cx='24' cy='13' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+:root{--bg:#f3f7fd;--c:#fff;--t:#17294a;--m:#62748f;--b:#1f5fbf;--b2:#3b82e6;--bp:#1f5fbf;--s:#eef4fd;--l:#d6e4f8;--th:#e4eefc;--hb:#fafcff;--sh:0 3px 14px rgba(30,80,160,.09);--mkb:#d6e8ff;--mkd:#9ec5fb;--mkt:#0e3d85;--sd1:#164a9c;--sd2:#0b2455;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.4'%3E%3Cpath d='M24 4C30 12 36 18 44 24 36 30 30 36 24 44 18 36 12 30 4 24 12 18 18 12 24 4z'/%3E%3Ccircle cx='24' cy='24' r='3.5'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.07'%3E%3Ccircle cx='0' cy='0' r='2.5'/%3E%3Ccircle cx='48' cy='0' r='2.5'/%3E%3Ccircle cx='0' cy='48' r='2.5'/%3E%3Ccircle cx='48' cy='48' r='2.5'/%3E%3C/g%3E%3C/svg%3E");--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M3 14C2 7 8 2 16 3C11 5 8 9 9 14z' fill='%230a4da2'/%3E%3Cpath d='M45 14C46 7 40 2 32 3C37 5 40 9 39 14z' fill='%2373a9f0'/%3E%3Cg fill='%23fff' stroke='%230a4da2' stroke-width='1'%3E%3Ccircle cx='24' cy='3' r='2'/%3E%3Ccircle cx='24' cy='8' r='2'/%3E%3Ccircle cx='24' cy='13' r='2'/%3E%3C/g%3E%3C/svg%3E");--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%233b82e6' stroke-opacity='.22' stroke-width='1.3'%3E%3Cpath d='M22 3C28 11 33 16 41 22 33 28 28 33 22 41 16 33 11 28 3 22 11 16 16 11 22 3z'/%3E%3Ccircle cx='22' cy='22' r='4'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='44' cy='0' r='3'/%3E%3Ccircle cx='0' cy='44' r='3'/%3E%3Ccircle cx='44' cy='44' r='3'/%3E%3C/g%3E%3C/svg%3E");--pais:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='96'%3E%3Cg fill='none' stroke='%233b82e6' stroke-opacity='.32' stroke-width='1.6'%3E%3Cpath d='M10 74C8 34 52 8 118 18C84 24 64 42 70 64C72 82 52 92 32 88C18 86 11 82 10 74z'/%3E%3Cpath d='M26 72C26 48 50 32 86 32C66 40 58 52 62 68C56 78 40 80 30 77z'/%3E%3Ccircle cx='48' cy='66' r='5'/%3E%3Ccircle cx='128' cy='34' r='2.5'/%3E%3Ccircle cx='138' cy='46' r='2.5'/%3E%3C/g%3E%3C/svg%3E")}
+[data-th=dark]{--bg:#0d1829;--c:#15243b;--t:#e4ecfa;--m:#93a6c4;--b:#79b6ff;--b2:#4c93f0;--bp:#2f74d6;--s:#1a2c49;--l:#2a4166;--th:#1c3156;--hb:#122039;--sh:0 3px 14px rgba(0,0,0,.4);--mkb:#1f4377;--mkd:#3e72b8;--mkt:#d4e7ff;--sd1:#0f2f66;--sd2:#07142f}
 *{box-sizing:border-box}html,body{margin:0}
-body{font:16px/1.55 Calibri,Nunito,"Segoe UI",system-ui,sans-serif;color:var(--t);background:#f3f7fd;display:flex;min-height:100vh}
-aside{width:268px;flex:none;height:100vh;position:sticky;top:0;background:var(--star),linear-gradient(170deg,#164a9c,#0b2455);color:#fff;display:flex;flex-direction:column;overflow:auto}
+body{font:16px/1.55 Calibri,Nunito,"Segoe UI",system-ui,sans-serif;color:var(--t);background:var(--bg);display:flex;min-height:100vh}
+aside{width:268px;flex:none;height:100vh;position:sticky;top:0;background:var(--star),linear-gradient(170deg,var(--sd1),var(--sd2));color:#fff;display:flex;flex-direction:column;overflow:auto}
 .brand{padding:20px 18px 14px;display:flex;gap:12px;align-items:center}
 .bi{width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
 .brand b{font-size:26px;line-height:1;letter-spacing:.3px}.c1{color:#fff}.c2{color:#3fe0cf}
@@ -21,7 +22,7 @@ aside{width:268px;flex:none;height:100vh;position:sticky;top:0;background:var(--
 .band{height:16px;background:var(--band) repeat-x}
 .lab{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.6;padding:14px 20px 6px}
 #nav{padding:0 12px;display:flex;flex-direction:column;gap:5px}
-#nav button{all:unset;cursor:pointer;padding:10px 14px;border-radius:14px;display:flex;gap:12px;align-items:center;color:#dce9fb;border:1px solid transparent}
+#nav button{all:unset;cursor:pointer;padding:9px 14px;border-radius:14px;display:flex;gap:12px;align-items:center;color:#dce9fb;border:1px solid transparent}
 #nav button:hover{background:rgba(255,255,255,.1)}
 #nav button.on{background:rgba(255,255,255,.17);color:#fff;font-weight:700;border-color:rgba(255,255,255,.3)}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -30,56 +31,66 @@ aside{width:268px;flex:none;height:100vh;position:sticky;top:0;background:var(--
 .sv:hover{background:rgba(255,255,255,.2)}
 .sum{margin-top:auto;padding:14px 20px;font-size:13px;border-top:1px solid rgba(255,255,255,.15);opacity:.9}
 main{flex:1;min-width:0}
-header{padding:16px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:14px 28px 4px;padding:14px 22px;border-radius:22px;box-shadow:var(--sh);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--pais) right 14px center/auto 86% no-repeat,var(--orn),var(--c)}
 header h1{margin:0;font-size:24px;color:var(--b)}
-#chip{background:#fff;border-radius:999px;padding:5px 16px;font-size:14px;color:var(--m);box-shadow:var(--sh)}
+.hr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-right:130px}
+#chip{background:var(--s);border-radius:999px;padding:5px 16px;font-size:14px;color:var(--m)}
+.seg{display:flex;background:var(--s);border-radius:999px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:3px 13px;border-radius:999px;font-size:14px;color:var(--m)}
+.seg button.on{background:var(--bp);color:#fff}
+.ib{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:var(--s);color:var(--b);display:grid;place-items:center}
 #v{padding:6px 28px 60px;max-width:1040px}
 .mut{color:var(--m);font-size:14.5px;margin:0 0 12px}
-.card{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;box-shadow:var(--sh)}
+.card{background:var(--c);border-radius:20px;padding:16px 20px;margin:14px 0;box-shadow:var(--sh)}
 .card h3,h3{margin:0 0 6px;color:var(--b);font-size:17px}.card p{margin:4px 0}.card ul{margin:6px 0;padding-left:20px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-button.p,button.q{font:inherit;border-radius:999px;padding:8px 20px;cursor:pointer;border:1.5px solid var(--b)}
-button.p{background:var(--b);color:#fff}button.p:hover{background:var(--b2)}
-button.q{background:#fff;color:var(--b)}button.q:hover{background:var(--s)}
-input[type=text],input[type=number],select{font:inherit;padding:8px 14px;border:1.5px solid var(--l);border-radius:14px;background:#fff;color:var(--t)}
+button.p,button.q{font:inherit;border-radius:999px;padding:8px 20px;cursor:pointer;border:1.5px solid var(--bp)}
+button.p{background:var(--bp);color:#fff}button.p:hover{background:var(--b2)}
+button.q{background:var(--c);color:var(--b)}button.q:hover{background:var(--s)}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;padding:8px 14px;border:1.5px solid var(--l);border-radius:14px;background:var(--c);color:var(--t)}
 input[type=text]{flex:1;min-width:240px}input[type=number]{width:96px}
-.drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px dashed var(--b2);border-radius:26px;padding:40px 16px;cursor:pointer;text-align:center;color:var(--b);background:#fff var(--star)}
-.drop:hover,.drop.h{background-color:#e8f1fd}.drop span{color:var(--m);font-size:14px}
-.note{background:#fff;border-radius:16px;box-shadow:var(--sh);border-left:5px solid var(--b2);padding:11px 16px;margin:14px 0}
-.err{color:#c0392b}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cv textarea{min-height:230px;resize:vertical;width:100%}
+.drop{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px dashed var(--b2);border-radius:26px;padding:40px 16px;cursor:pointer;text-align:center;color:var(--b);background:var(--c) var(--orn)}
+.drop:hover,.drop.h{background-color:var(--s)}.drop span{color:var(--m);font-size:14px}
+.note{background:var(--c);border-radius:16px;box-shadow:var(--sh);border-left:5px solid var(--b2);padding:11px 16px;margin:14px 0}
+.err{color:#e0584a}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
-.k{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:12px 14px}
+.k{background:var(--c);border-radius:18px;box-shadow:var(--sh);padding:12px 14px}
 .k b{display:block;font-size:24px;color:var(--b)}.k small{color:var(--m)}
-.sc{max-height:420px;overflow:auto;border-radius:16px;background:#fff;box-shadow:var(--sh)}
+.sc{max-height:420px;overflow:auto;border-radius:16px;background:var(--c);box-shadow:var(--sh)}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
-th{background:#e4eefc;color:var(--b);position:sticky;top:0;text-align:left;padding:8px 12px}
-td{border-top:1px solid #eaf1fb;padding:6px 12px}
+th{background:var(--th);color:var(--b);position:sticky;top:0;text-align:left;padding:8px 12px}
+td{border-top:1px solid var(--l);padding:6px 12px}tr.cl:hover td{background:var(--s)}
 code{background:var(--s);padding:1px 8px;border-radius:8px}
-.hit{background:#fff;border-radius:20px;box-shadow:var(--sh);margin:14px 0;overflow:hidden}
+.chp{border:1px solid var(--b2);color:var(--b);border-radius:999px;padding:1px 12px;font-size:13px}
+.hit{background:var(--c);border-radius:20px;box-shadow:var(--sh);margin:14px 0;overflow:visible}
 .hh{display:flex;gap:12px;align-items:center;padding:12px 18px;color:var(--b)}.hh b{display:block;color:var(--t)}.hh small{color:var(--m)}
-.hb{padding:12px 20px 16px;border-top:1px solid #eaf1fb;font-size:17px;background:#fafcff}
-.hf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 18px;border-top:1px solid #eaf1fb;font-size:13px;color:var(--m)}
+.hb{padding:12px 20px 16px;border-top:1px solid var(--l);font-size:17px;background:var(--hb)}
+.hf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 18px;border-top:1px solid var(--l);font-size:13px;color:var(--m)}
 .t{all:unset;cursor:pointer;font-weight:700;color:var(--t);padding:3px 10px;border-radius:999px}.t:hover{background:var(--s)}
 .cx{padding:10px 20px 14px;color:var(--m);font-size:15px;border-top:1px dashed var(--l)}
-mark{background:#d6e8ff;border:1px solid #9ec5fb;padding:0 5px;border-radius:8px;font-weight:700;color:#0e3d85}
+.w{position:relative;cursor:help;border-radius:6px}.w:hover{background:var(--s)}
+.w:hover::after{content:'lemma: ' attr(data-l);position:absolute;left:0;top:100%;margin-top:3px;background:var(--c);color:var(--t);border:1px solid var(--l);border-radius:10px;padding:1px 10px;font-size:13px;line-height:1.6;white-space:nowrap;box-shadow:var(--sh);z-index:9;font-weight:400}
+.w.m{background:var(--mkb);border:1px solid var(--mkd);padding:0 4px;font-weight:700;color:var(--mkt)}
 .logo2 .c2{color:#14b8a6}.logo2 .c1{color:var(--b)}
-@media(max-width:820px){body{display:block}aside{width:auto;height:auto;position:static}#nav{flex-direction:row;overflow:auto}#nav button{white-space:nowrap}.sum,.lab,#saved{display:none}#v{padding:6px 16px 40px}}
+@media(max-width:820px){body{display:block}aside{width:auto;height:auto;position:static}#nav{flex-direction:row;overflow:auto}#nav button{white-space:nowrap}.sum,.lab,#saved{display:none}#v{padding:6px 16px 40px}header{margin:10px 16px}.hr{margin-right:0}.cv{grid-template-columns:1fr}}
+.fb{display:inline-flex;gap:10px;align-items:center;cursor:pointer}.fb span{border:1.5px solid var(--bp);color:var(--b);border-radius:999px;padding:8px 20px;background:var(--c)}.fb:hover span{background:var(--s)}.fb em{font-style:normal;color:var(--m);font-size:14px}
 </style>
 </head>
 <body>
 <aside>
   <div class="brand">
-    <div class="bi"><svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3"><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(0 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(60 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(120 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(180 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(240 32 32)"/><ellipse cx="32" cy="17" rx="7" ry="12" transform="rotate(300 32 32)"/><circle cx="32" cy="32" r="5" fill="#3fe0cf" stroke="none"/></svg></div>
+    <div class="bi"><svg width="28" height="28" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M46 20a19 19 0 1 0 0 24"/><circle cx="32" cy="32" r="6" fill="#3fe0cf" stroke="none"/></svg></div>
     <div><b class="logo"><span class="c1">Corp</span><span class="c2">uz</span></b><small>Oʻzbek matn korpusi</small></div>
   </div>
-  <div class="band"></div>
+  
   <div id="nav"></div>
   <div class="lab">Saqlangan soʻrovlar</div><div id="saved"></div>
   <div class="sum" id="sum">Korpus yuklanmagan</div>
 </aside>
 <main>
-  <div class="band"></div>
-  <header><h1 id="ttl">Korpus yuklash</h1><span id="chip">Korpus yuklanmagan</span></header>
+  
+  <header><h1 id="ttl">Korpus yuklash</h1><div class="hr"><span id="chip">Korpus yuklanmagan</span><div class="seg" id="ab"><button data-a="lat" class="on">Lotin</button><button data-a="new">Yangi alifbo</button></div><button class="ib" id="tg" title="Kun / tun rejimi"></button></div></header>
   <div id="v"></div>
 </main>
 <script>
@@ -105,14 +116,16 @@ async function readFiles(files){
   return docs;
 }
 function build(docs){
-  const c={names:[],units:[],du:[],lines:[],tf:[],freq:new Map(),p:new Map(),cap:new Map(),N:0};
-  docs.forEach(([name,text],di)=>{
+  const c={names:[],units:[],du:[],lines:[],tf:[],freq:new Map(),p:new Map(),cap:new Map(),sf:new Map(),meta:[],N:0};
+  docs.forEach(([name,raw],di)=>{
+    const sc=scriptOf(raw),text=sc==='Kirill'?cyr(raw,'lat'):sc==='Yangi alifbo'?toLat(raw):raw;
+    c.meta.push(Object.assign({name,sc,bytes:new TextEncoder().encode(raw).length},parseName(name)));
     c.names.push(name);const tf=new Map(),du=[];let ls=0,no=0;
     for(const line of text.split(/\r?\n/)){
       const l=line.trim();if(!l)continue;ls++;
       for(let s of l.split(/(?<=[.?!])\s+/)){
         s=s.trim();const t=tok(s);if(!t.length)continue;no++;
-        (norm(s).match(/\p{L}+/gu)||[]).forEach((w,i)=>{if(i>0){const lw=w.toLowerCase();let a=c.cap.get(lw);if(!a)c.cap.set(lw,a=[0,0]);a[1]++;if(w[0]!==lw[0])a[0]++;}});
+        (norm(s).match(/\p{L}+/gu)||[]).forEach((w,i)=>{const lw=w.toLowerCase(),up=w[0]!==lw[0];if(up&&!c.sf.has(lw))c.sf.set(lw,w);if(i>0){let a=c.cap.get(lw);if(!a)c.cap.set(lw,a=[0,0]);a[1]++;if(up)a[0]++;}});
         const u=c.units.length;c.units.push({d:di,no,t,x:norm(s),id:u});du.push(u);
         t.forEach((w,i)=>{tf.set(w,(tf.get(w)||0)+1);let m=c.p.get(w);if(!m)c.p.set(w,m=new Map());let a=m.get(u);if(!a)m.set(u,a=[]);a.push(i);});
       }
@@ -126,9 +139,9 @@ function chip(){$('chip').textContent=C?`${C.names.length} hujjat · ${fmt(C.N)}
 const sortedFreq=()=>[...C.freq].sort((a,b)=>b[1]-a[1]||cmp(a[0],b[0]));
 
 /* ---------- lemmatizator ---------- */
-const SAFE=new Set('larning lardan larni larga larda lari lar ning dan ni ga qa ka da imiz ingiz miz ngiz'.split(' '));
+const SAFE=new Set('iy viy larning lardan larni larga larda lari lar ning dan ni ga qa ka da imiz ingiz miz ngiz'.split(' '));
 const VS=new Set('moqda yapti ayotgan yotgan ydi adi di ti gan kan qan moq k ma aman asan yman ysan'.split(' '));
-const OTH='dagi gacha ing im si i m ng man san dir moqda yapti ayotgan yotgan ayotir yotir gan kan qan ydi adi di ti ib sin gin sa sam sang mas ma k ay aylik moq aman asan amiz yman ysan ymiz'.split(' ');
+const OTH='dagi gacha gach kach qach ganda kanda qanda moqchi iy viy ing im si i m ng man san dir moqda yapti ayotgan yotgan ayotir yotir gan kan qan ydi adi di ti ib sin gin sa sam sang mas ma k ay aylik moq aman asan amiz yman ysan ymiz'.split(' ');
 const SUF=[...new Set([...SAFE,...OTH])].sort((a,b)=>b.length-a.length||cmp(a,b));
 const TENSE=new Set('di ti ydi adi gan kan qan moqda yapti yotir ayotir sa sin gin mas sam sang'.split(' '));
 function cands(w){
@@ -139,6 +152,9 @@ function cands(w){
       if(sf==='ma'&&(!ch.length||!TENSE.has(ch[ch.length-1])))continue;
       const rest=st.slice(0,-sf.length);
       if(sf==='k'&&!/(di|ti)$/.test(rest))continue;
+      if(sf.length===1&&rest.length<4)continue;
+      if(sf==='iy'&&(rest.length<3||!/[bcdfghjklmnpqrstvxyz]$/.test(rest)))continue;
+      if(sf==='viy'&&!/[aeiou]$/.test(rest))continue;
       nw.push([rest,ch.concat(sf)]);
     }
     res.push(...nw);fr=nw;}
@@ -166,10 +182,19 @@ function makeLem(freq,dic){
   return{an,lem:w=>an(w)[0]};
 }
 const lm=()=>LM||(LM=makeLem(C.freq,DIC));
-const VERBAL=new Set('moqda yapti ayotgan yotgan ayotir yotir gan kan qan ydi adi di ti ib sin gin sa sam sang mas ma aylik ay moq aman asan amiz yman ysan ymiz k'.split(' '));
+const VERBAL=new Set('gach kach qach ganda kanda qanda moqchi moqda yapti ayotgan yotgan ayotir yotir gan kan qan ydi adi di ti ib sin gin sa sam sang mas ma aylik ay moq aman asan amiz yman ysan ymiz k'.split(' '));
 const isProp=w=>{const a=C.cap.get(w);return !!a&&a[0]>=1&&a[0]/a[1]>=.6;};
-function lemOut(w){const [s,ch]=lm().an(w),P=isProp(w)||isProp(s)||[...(rev().get(s)||[])].some(isProp);let l=!P&&ch.some(x=>VERBAL.has(x))?s+'moq':s;
-  return P?l[0].toUpperCase()+l.slice(1):l;}
+let VST=null,VEV=null;
+function vst(){if(!VST){VST=new Set();VEV=new Map();const L=lm();C.freq.forEach((_,w)=>{const [s,ch]=L.an(w);
+  if(s.length>=3&&ch.some(x=>VERBAL.has(x))){VST.add(s);if(!ch.includes('adi'))VEV.set(s,(VEV.get(s)||0)+1);}});}return VST;}
+const grp=w=>[...(rev().get(lm().an(w)[0])||[])].some(isProp);
+function lemOut(w){
+  if(C.sf.has(w)&&(isProp(w)||grp(w)))return C.sf.get(w);
+  let [s,ch]=lm().an(w);
+  if(ch.includes('adi')){vst();const a=s+'a',e1=VEV.get(s)||0,e2=VEV.get(a)||0;if(e2>e1||(e1===0&&e2===0&&/(yasha|oʻyna|ishla|boshla|oʻyla|soʻzla|hisobla|fikrla)$/.test(a)))s=a;}
+  if(ch.some(x=>VERBAL.has(x)))return s+'moq';
+  if(!ch.length&&vst().has(w))return w+'moq';
+  return s;}
 function rev(){if(!REV){REV=new Map();const L=lm();C.freq.forEach((_,w)=>{const l=L.lem(w);if(!REV.has(l))REV.set(l,new Set());REV.get(l).add(w);});}return REV;}
 const forms=w=>{const l=lm().lem(w);return[...new Set([...(rev().get(l)||[]),w,l])];};
 
@@ -228,9 +253,10 @@ function parse(q,L){
   if(!T.length)throw'Qidiruv ifodasi boʻsh';
   const n=or();if(p<T.length)throw'Ifodani tushunib boʻlmadi';return n;
 }
-function search(q,scope,L){
+function search(q,scope,L,o){o=o||{};const al=o.allowed,mn=o.mn||0,mx=o.mx||1e9;
   const root=parse(q,L),hl=new Set(),doc=scope==='doc';
-  const uni=new Set(doc?C.names.keys():C.units.keys());
+  const okU=u=>{const x=C.units[u];return(!al||al.has(x.d))&&x.t.length>=mn&&x.t.length<=mx;};
+  const uU=[...C.units.keys()].filter(okU),uni=new Set(doc?uU.map(u=>C.units[u].d):uU);
   const cv=s=>doc?new Set([...s].map(u=>C.units[u].d)):s;
   const us=fs=>{const s=new Set();fs.forEach(f=>{const m=C.p.get(f);if(m)m.forEach((_,u)=>s.add(u));});return s;};
   const at=(f,u)=>{const m=C.p.get(f);return m&&m.get(u)||[];};
@@ -255,17 +281,17 @@ function search(q,scope,L){
       default:{const a=ev(n[1],col),b=ev(n[2],col);
         return n[0]==='&'?new Set([...a].filter(x=>b.has(x))):new Set([...a,...b]);}
     }};
-  const res=ev(root),hits=[];
+  const r0=ev(root),res=new Set([...r0].filter(x=>uni.has(x))),hits=[];
   if(doc){const hu=us([...hl]);
-    for(const d of [...res].sort((a,b)=>a-b)){let sh=C.du[d].filter(u=>hu.has(u)).slice(0,3);if(!sh.length)sh=C.du[d].slice(0,1);
+    for(const d of [...res].sort((a,b)=>a-b)){let sh=C.du[d].filter(u=>hu.has(u)&&okU(u)).slice(0,3);if(!sh.length)sh=C.du[d].slice(0,1);
       sh.forEach(u=>hits.push(C.units[u]));if(hits.length>=200)break;}
   }else[...res].sort((a,b)=>a-b).slice(0,200).forEach(u=>hits.push(C.units[u]));
   return{n:res.size,doc,hits,terms:[...hl].sort((a,b)=>b.length-a.length)};
 }
 function hlight(text,terms){
-  const t=esc(text);if(!terms.length)return t;
-  const alt=terms.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
-  try{return t.replace(new RegExp('(?<![\\p{L}])('+alt+')(?![\\p{L}])','giu'),(m,a)=>'<mark title="lemma: '+esc(lm().lem(a.toLowerCase()))+'">'+a+'</mark>');}catch(e){return t;}
+  const T=new Set(terms);
+  return text.replace(/(\p{L}+)|([^\p{L}]+)/gu,(m,w,o)=>{if(!w)return esc(o);const lw=w.toLowerCase();
+    return `<span class="w${T.has(lw)?' m':''}" data-l="${esc(A(lemOut(lw)))}">${w}</span>`;});
 }
 
 /* ---------- Excel ---------- */
@@ -279,21 +305,20 @@ const H={lugat:['№','Soʻz','Chastota','Foiz (%)','Hujjatlar soni'],ngram:n=>[
   tf:['Hujjat','№','Soʻz','Chastota','TF','DF','IDF','TF-IDF']};
 const tbl=(h,r,max=200)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+
   r.slice(0,max).map(a=>'<tr>'+a.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table></div>'+
-  (r.length>max?`<p class="mut">Birinchi ${max} ta qator koʻrsatildi (jami ${fmt(r.length)}). Toʻliq natija — Excelda.</p>`:'');
+  (r.length>max?`<p class="mut">Koʻrsatilgan: ${max} / ${fmt(r.length)}</p>`:'');
 const need=()=>C?'':'<div class="note">Avval <b>Korpus yuklash</b> boʻlimida fayllarni yuklang.</div>';
 
 /* ---------- sahifalar ---------- */
-const TITLES={korpus:'Korpus yuklash',stat:'Korpus statistikasi',lugat:'Chastotali lugʻat',ngram:'N-gram',lemma:'Lemmatizator',tfidf:'TF-IDF',qidiruv:'Mantiqiy qidiruv',yoriq:'Yoʻriqnoma',haqida:'Corpuz haqida'};
+const TITLES={korpus:'Korpus yuklash',stat:'Korpus statistikasi',lugat:'Chastotali lugʻat',ngram:'N-gram',lemma:'Lemmatizator',tfidf:'TF-IDF',qidiruv:'Mantiqiy qidiruv',yoriq:'Yoʻriqnoma',haqida:'Corpuz haqida',meta:'Metadata',alifbo:'Kirill – lotin'};
 const V={},I={};
-V.korpus=()=>`<p class="mut">Bir nechta <code>.txt</code> fayl yoki <code>.txt</code> fayllar solingan bitta <code>.zip</code> tanlang.</p>
-<label class="drop" id="drop"><input type="file" id="fl" multiple accept=".txt,.zip" hidden><b>Fayllarni shu yerga tashlang</b><span>yoki bosib tanlang</span></label>
+V.korpus=()=>`<label class="drop" id="drop"><input type="file" id="fl" multiple accept=".txt,.zip" hidden><b>Fayllarni shu yerga tashlang</b><span>Fayl turi: .txt yoki .zip</span></label>
 <div class="note" id="st">${C?`Yuklangan: ${C.names.length} ta hujjat, ${fmt(C.N)} ta soʻz, ${fmt(C.freq.size)} ta noyob soʻz.`:'Hali korpus yuklanmagan.'}</div>`;
 I.korpus=()=>{
   const d=$('drop'),f=$('fl');
   const go=async files=>{$('st').textContent='Oʻqilmoqda…';
     try{const docs=await readFiles(files);if(!docs.length){$('st').innerHTML='<span class="err">TXT fayl topilmadi.</span>';return;}
-      C=build(docs);LM=REV=null;chip();
-      $('st').innerHTML=`Tayyor: ${C.names.length} ta hujjat, ${fmt(C.N)} ta soʻz, ${fmt(C.freq.size)} ta noyob soʻz. Endi chap paneldan kerakli boʻlimni tanlang.`;
+      C=build(docs);LM=REV=VST=null;chip();
+      $('st').innerHTML=`Tayyor: ${C.names.length} ta hujjat, ${fmt(C.N)} ta soʻz, ${fmt(C.freq.size)} ta noyob soʻz.${C.meta.some(m=>m.sc!=='Lotin')?' Kirill / yangi alifbodagi fayllar tahlil uchun hozirgi lotinga oʻgirildi.':''}`;
     }catch(e){$('st').innerHTML='<span class="err">Faylni oʻqib boʻlmadi: '+esc(e.message||e)+'</span>';}};
   f.onchange=()=>go([...f.files]);
   d.ondragover=e=>{e.preventDefault();d.classList.add('h');};d.ondragleave=()=>d.classList.remove('h');
@@ -304,7 +329,7 @@ V.stat=()=>{if(!C)return need();const s=stats(),k=[['Hujjat',s.hujjat],['Qator',
   <h3>Hujjatlar boʻyicha</h3>${tbl(['№','Fayl','Qator','Gap','Soʻz','Noyob'],s.per)}
   <div class="row"><button class="p" onclick="dlStat()">Excelga yuklab olish</button></div>`;};
 function dlStat(){const s=stats();xl('statistika.xlsx',[['Umumiy',['Koʻrsatkich','Qiymat'],[['Hujjatlar',s.hujjat],['Qatorlar',s.qator],['Gaplar',s.gap],['Soʻzlar (token)',s.soz],['Noyob soʻzlar',s.noyob],['Hapax',s.hapax],['Oʻrt. gap uzunligi',s.gl],['Oʻrt. soʻz uzunligi',s.sl]]],['Hujjatlar',['№','Fayl','Qator','Gap','Soʻz','Noyob'],s.per]]);}
-V.lugat=()=>C?`<p class="mut">Korpusdagi barcha soʻzlar chastotasi boʻyicha tartiblangan.</p>${tbl(H.lugat,lugatRows(),300)}
+V.lugat=()=>C?`${tbl(H.lugat,lugatRows(),300)}
   <div class="row"><button class="p" onclick="xl('chastotali_lugat.xlsx',[['Lugʻat',H.lugat,lugatRows()]])">Excelga yuklab olish</button></div>`:need();
 V.ngram=()=>C?`<div class="row"><label>N: <select id="ng">${[1,2,3,4,5,6,7].map(n=>`<option>${n}</option>`).join('')}</select></label>
   <label>Eng kam chastota: <input type="number" id="nm" value="1" min="1"></label>
@@ -313,28 +338,27 @@ function runNg(){const n=+$('ng').value,m=+$('nm').value||1,r=ngramRows(n,m);
   $('out').innerHTML=tbl(H.ngram(n),r,300)+`<div class="row"><button class="p" id="dn">Excelga yuklab olish</button></div>`;
   $('dn').onclick=()=>xl(`ngram_${n}.xlsx`,[[n+'-gram',H.ngram(n),r]]);}
 function dlNgAll(){const m=+$('nm').value||1;xl('ngram_1-7.xlsx',[1,2,3,4,5,6,7].map(n=>[n+'-gram',H.ngram(n),ngramRows(n,m)]));}
-V.lemma=()=>C?`<p class="mut">Qoʻshimchalar ajratilib, lemma topiladi: fe’llar <b>-moq</b> shaklida, atoqli otlar (NER) bosh harf bilan beriladi. Ixtiyoriy: lemma lugʻati (<code>.txt</code>, har qatorda bitta soʻz) aniqlikni oshiradi.</p>
-  <div class="row"><input type="file" id="dic" accept=".txt"><button class="q" onclick="setDic()">Lugʻatni ulash</button><span id="dm" class="mut"></span></div>
+V.lemma=()=>C?`<div class="row">${fpick('dic','.txt',0,'Lugʻat fayli (.txt)')}<button class="q" onclick="setDic()">Lugʻatni ulash</button><span id="dm" class="mut"></span></div>
   <div class="row"><button class="p" onclick="runLem()">Lemmatizatsiya qilish</button></div><div id="out"></div>`:need();
 async function setDic(){const f=$('dic').files[0];if(!f){$('dm').textContent='Avval fayl tanlang';return;}
-  DIC=new Set((await f.text()).split(/\r?\n/).map(x=>norm(x.trim().toLowerCase())).filter(Boolean));LM=REV=null;$('dm').textContent=`Ulandi: ${fmt(DIC.size)} ta soʻz`;}
+  DIC=new Set((await f.text()).split(/\r?\n/).map(x=>norm(x.trim().toLowerCase())).filter(Boolean));LM=REV=VST=null;$('dm').textContent=`Ulandi: ${fmt(DIC.size)} ta soʻz`;}
 function runLem(){const [r1,r2]=lemRows();
   $('out').innerHTML=`<h3>Soʻz → lemma</h3>${tbl(H.lem1,r1,300)}<h3>Lemmalar chastotasi</h3>${tbl(H.lem2,r2,200)}<div class="row"><button class="p" id="dn">Excelga yuklab olish</button></div>`;
   $('dn').onclick=()=>xl('lemmatizatsiya.xlsx',[['Lemmatizatsiya',H.lem1,r1],['Lemma lugʻati',H.lem2,r2]]);}
 V.tfidf=()=>C?`<div class="row"><label>Har hujjatdan eng yuqori: <input type="number" id="tt" value="50" min="0"></label>
   <label>IDF: <select id="ts"><option value="0">klassik ln(N/df)</option><option value="1">silliq ln((N+1)/(df+1))+1</option></select></label>
-  <button class="p" onclick="runTf()">Hisoblash</button></div><p class="mut">0 kiritilsa — hujjatdagi barcha soʻzlar chiqadi. Hujjat bitta boʻlsa klassik IDF nolga teng boʻladi — silliq variantni tanlang.</p><div id="out"></div>`:need();
+  <button class="p" onclick="runTf()">Hisoblash</button></div><div id="out"></div>`:need();
 function runTf(){const t=+$('tt').value||0,s=$('ts').value==='1',r=tfidfRows(t,s);
   $('out').innerHTML=tbl(H.tf,r,300)+`<div class="row"><button class="p" id="dn">Excelga yuklab olish</button></div>`;
   $('dn').onclick=()=>xl('tfidf.xlsx',[['TF-IDF',H.tf,r],['Formula',['Belgi','Taʼrif'],[['TF','soʻzning hujjatdagi chastotasi / hujjatdagi jami soʻzlar'],['IDF',s?'ln((N+1)/(df+1)) + 1':'ln(N / df)'],['TF-IDF','TF × IDF'],['N',C.names.length]]]]);}
-V.qidiruv=()=>C?`<p class="mut">Operatorlar: <code>AND</code> <code>OR</code> <code>NOT</code>, qavs <code>( )</code>, ibora <code>"toʻgʻri yoʻl"</code>, yaqinlik <code>kitob NEAR/3 oʻqidi</code>. Masalan: <code>(olma OR nok) AND NOT shakar</code></p>
-  <div class="row"><input type="text" id="q" placeholder="Qidiruv ifodasi"><select id="sc"><option value="gap">Gap boʻyicha</option><option value="doc">Hujjat boʻyicha</option></select>
-  <label><input type="checkbox" id="lc"> Lemma boʻyicha</label><button class="p" onclick="runQ()">Qidirish</button></div><div id="qm" class="mut"></div><div id="out"></div>`:need();
+V.qidiruv=()=>C?`<div class="row"><input type="text" id="q" placeholder="Qidiruv ifodasi"><select id="sc"><option value="gap">Gap boʻyicha</option><option value="doc">Hujjat boʻyicha</option></select>
+  <label><input type="checkbox" id="lc"> Lemma boʻyicha</label><button class="p" onclick="runQ()">Qidirish</button></div>
+  <div class="row mut">Gap uzunligi: <input type="number" id="gmin" placeholder="dan" min="0"> – <input type="number" id="gmax" placeholder="gacha" min="0"> soʻz</div><div id="qm" class="mut"></div><div id="out"></div>`:need();
 I.qidiruv=()=>{const q=$('q');if(q)q.onkeydown=e=>{if(e.key==='Enter')runQ();};};
-function runQ(){const q=$('q').value.trim();if(!q){$('qm').innerHTML='<span class="err">Qidiruv ifodasini kiriting</span>';return;}
-  try{const r=search(q,$('sc').value,$('lc').checked);
+function runQ(){let q=$('q').value.trim();if(ALPHA==='new')q=toLat(q);if(!q){$('qm').innerHTML='<span class="err">Qidiruv ifodasini kiriting</span>';return;}
+  try{const r=search(q,$('sc').value,$('lc').checked,{allowed:allowed(),mn:+$('gmin').value||0,mx:+$('gmax').value||1e9});
     $('qm').textContent=`Topildi: ${fmt(r.n)} ta ${r.doc?'hujjat':'gap'}`+(!r.doc&&r.n>r.hits.length?` (birinchi ${r.hits.length} tasi koʻrsatilgan)`:'');
-    saveQ(q);$('out').innerHTML=r.hits.map(h=>`<div class="hit"><div class="hh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg><div><b>${esc(C.names[h.d])}</b><small>${h.no}-gap</small></div></div><div class="hb">${hlight(h.x,r.terms)}</div><div class="hf"><span>Soʻz ustiga olib boring — lemma koʻrinadi</span><span><button class="t" onclick="ctx(this,${h.id})">Kontekst</button><button class="t" onclick="cp(this)">Nusxa</button></span></div><div class="cx" hidden></div></div>`).join('');
+    saveQ(q);$('out').innerHTML=r.hits.map(h=>`<div class="hit"><div class="hh"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg><div><b class="noa">${esc(C.names[h.d])}</b><small>${h.no}-gap</small></div></div><div class="hb">${hlight(h.x,r.terms)}</div><div class="hf"><span></span><span><button class="t" onclick="ctx(this,${h.id})">Kontekst</button><button class="t" onclick="cp(this)">Nusxa</button></span></div><div class="cx" hidden></div></div>`).join('');
   }catch(e){$('qm').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';$('out').innerHTML='';}}
 
 V.yoriq=()=>`<p class="mut">Corpuz bilan ishlash uch bosqichdan iborat: korpusni yuklang, chap paneldan boʻlimni tanlang, natijani koʻring yoki Excelga yuklab oling.</p>
@@ -351,15 +375,94 @@ V.yoriq=()=>`<p class="mut">Corpuz bilan ishlash uch bosqichdan iborat: korpusni
 <tr><td><code>"toʻgʻri yoʻl"</code></td><td>aynan shu ibora</td></tr>
 <tr><td><code>kitob NEAR/3 oʻqidi</code></td><td>bir-biridan 3 soʻz ichida</td></tr>
 <tr><td><code>(olma OR nok) AND NOT shakar</code></td><td>qavs bilan guruhlash</td></tr></table></div></div>
+<div class="card"><h3>7. Metadata</h3><p>Har bir hujjat uchun manba turi, kanal, havola, toʻplangan davr, hajm, gap raqamlari, yozuv, TTR kabi maʼlumotlar fayl nomidan va matndan olinadi. Fayl nomi <code>https___t.me_KANAL_20260601_20260630.txt</code> koʻrinishida boʻlsa, kanal va davr oʻzi aniqlanadi. Filtrlar (manba, kanal, yozuv, davr) qidiruvni ham toraytiradi.</p></div>
+<div class="card"><h3>8. Alifbo va rejimlar</h3><p>Yuqoridagi <b>Lotin / Yangi alifbo</b> tugmasi butun saytni yangi alifboga oʻtkazadi, quyosh/oy tugmasi kun va tun rejimini almashtiradi. <b>Kirill – lotin</b> kirill, hozirgi lotin va yangi alifbo oʻrtasida matn va fayllarni oʻgiradi.</p></div>
 <div class="note">Maslahat: katta korpus bilan Chrome yoki Edge brauzeri qulayroq. Excel fayl yuklab olinmasa, brauzer sozlamalarida yuklab olishga ruxsat berilganini tekshiring.</div>`;
 V.haqida=()=>`<div class="card"><h3><span class="logo2"><b class="logo"><span class="c1">Corp</span><span class="c2">uz</span></b></span> nima?</h3>
 <p>Corpuz — oʻzbek tili matn korpuslarini tahlil qilish uchun brauzerda ishlaydigan bepul vosita. Korpusni yuklaysiz, Corpuz esa lingvistik hisob-kitoblarni bajaradi va natijani jadval hamda Excel faylda beradi.</p></div>
-<div class="card"><h3>Imkoniyatlar</h3><ul><li>korpus statistikasi</li><li>chastotali lugʻat</li><li>1–7 gramli n-gramlar</li><li>qoidaga asoslangan lemmatizator</li><li>TF-IDF</li><li>mantiqiy qidiruv: AND, OR, NOT, ibora, NEAR/k, lemma boʻyicha</li></ul></div>
+<div class="card"><h3>Imkoniyatlar</h3><ul><li>korpus statistikasi</li><li>chastotali lugʻat</li><li>1–7 gramli n-gramlar</li><li>qoidaga asoslangan lemmatizator</li><li>TF-IDF</li><li>mantiqiy qidiruv: AND, OR, NOT, ibora, NEAR/k, lemma boʻyicha</li><li>metadata va filtrlar</li><li>kirill, hozirgi lotin va yangi alifbo oʻgirgichi</li><li>ikki alifbo va kun/tun rejimi</li></ul></div>
 <div class="card"><h3>Maxfiylik</h3><p>Barcha hisob-kitob sizning brauzeringizda bajariladi. Yuklangan fayllar serverga yuborilmaydi va saqlanmaydi: sahifani yopsangiz, korpus xotiradan oʻchadi.</p></div>
 <div class="card"><h3>Cheklovlar</h3><ul><li>Lemmatizator qoʻshimchalar qoidalari va korpus chastotasiga tayanadi, shuning uchun natijani tekshirib koʻrish tavsiya etiladi.</li><li>Juda katta korpuslarda (yuz minglab gap) hisoblash sekinlashishi mumkin: bu brauzer xotirasi bilan bogʻliq.</li><li>Matn lotin yozuvida boʻlishi kerak.</li></ul></div>
 <div class="card"><h3>Texnik maʼlumot</h3><p>Sof HTML va JavaScript. Excel fayllar uchun SheetJS, ZIP oʻqish uchun JSZip kutubxonalari ishlatilgan.</p></div>`;
 
-function show(v){
+
+/* ---------- alifbolar ---------- */
+let ALPHA='lat',CUR='';
+const toNew=s=>s.replace(/[oO]ʻ/g,m=>m[0]==='o'?'ö':'Ö').replace(/[gG]ʻ/g,m=>m[0]==='g'?'ğ':'Ğ').replace(/sh/gi,m=>m==='sh'?'ş':'Ş').replace(/ch/gi,m=>m==='ch'?'ç':'Ç');
+const toLat=s=>s.replace(/ş/g,'sh').replace(/ç/g,'ch').replace(/ö/g,'oʻ').replace(/ğ/g,'gʻ').replace(/[ŞÇÖĞ]/g,(m,o,t)=>{const up=/[A-ZŞÇÖĞ]/.test(t[o+1]||'');return m==='Ö'?'Oʻ':m==='Ğ'?'Gʻ':m==='Ş'?(up?'SH':'Sh'):(up?'CH':'Ch');});
+const toNewUI=s=>s.split(/(Chrome|SheetJS|JSZip|Nunito)/).map((x,i)=>i%2?x:toNew(x)).join('');
+const A=x=>ALPHA==='new'?toNew(x):x;
+const CY={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:TU,ь:'',ы:'i',э:'e',ю:'yu',я:'ya',ў:'oʻ',қ:'q',ғ:'gʻ',ҳ:'h'};
+const CYN={ч:'ç',ш:'ş',щ:'şç',ў:'ö',ғ:'ğ'},CVOW='аеёиоуэюяўы';
+function cyr(s,to){let o='';
+  for(let i=0;i<s.length;i++){const ch=s[i],lo=ch.toLowerCase();
+    if(!(lo in CY)){o+=ch;continue;}
+    let m=(to==='new'&&CYN[lo])||CY[lo];
+    if(lo==='е'){const pv=(s[i-1]||'').toLowerCase();if(!/\p{L}/u.test(pv)||CVOW.includes(pv)||pv==='ъ'||pv==='ь')m='ye';}
+    if(lo==='с'&&(s[i+1]||'').toLowerCase()==='ҳ')m='s'+TU;
+    if(ch!==lo&&m){const nx=s[i+1]||'';m=(m.length>1&&nx&&nx===nx.toUpperCase()&&nx!==nx.toLowerCase())?m.toUpperCase():m[0].toUpperCase()+m.slice(1);}
+    o+=m;}
+  return o;}
+function scriptOf(t){const c=(t.match(/[\u0400-\u04FF]/g)||[]).length,l=(t.match(/[A-Za-z]/g)||[]).length,n=(t.match(/[şçğŞÇĞ]/g)||[]).length;
+  return c>l*.5?'Kirill':n>3?'Yangi alifbo':'Lotin';}
+function walkAll(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while((n=w.nextNode())){const p=n.parentNode;if(!p||(p.closest&&p.closest('.noa,a,script,style,textarea')))continue;
+    if(n._o===undefined)n._o=n.nodeValue;const v=ALPHA==='new'?toNewUI(n._o):n._o;if(n.nodeValue!==v)n.nodeValue=v;}}
+function setAlpha(a){ALPHA=a;try{localStorage.setItem('cz_a',a)}catch(e){}
+  document.querySelectorAll('#ab button').forEach(b=>b.classList.toggle('on',b.dataset.a===a));
+  if(CUR)show(CUR);walkAll();}
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+function applyTheme(t){document.documentElement.dataset.th=t;$('tg').innerHTML=`<svg class="ic" viewBox="0 0 24 24">${t==='dark'?SUN:MOON}</svg>`;try{localStorage.setItem('cz_t',t)}catch(e){}}
+
+/* ---------- metadata ---------- */
+function parseName(n){let b=n.replace(/\.txt$/i,''),from='',to='',url='';const m=/^(.*?)_(\d{8})_(\d{8})$/.exec(b);
+  if(m){b=m[1];const d=x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6);from=d(m[2]);to=d(m[3]);}
+  if(/^https?_{2,3}/i.test(b))url=b.replace(/^(https?)_{2,3}/i,'$1://').replace(/_/g,'/');
+  else if(/^(t\.me|www\.|[a-z0-9-]+\.[a-z]{2,})_/i.test(b))url='https://'+b.replace(/_/g,'/');
+  const host=(/^https?:\/\/([^/]+)/i.exec(url)||[])[1]||'',last=url?url.split('/').filter(Boolean).pop():'';
+  const type=/(^|\.)t\.me$/i.test(host)?'Telegram kanali':/youtu/i.test(host)?'YouTube':url?'Veb-sayt':'Fayl';
+  return{url,from,to,type,kanal:type==='Telegram kanali'?'@'+last:(url?last:'')};}
+function metaOf(d){const m=C.meta[d],tf=C.tf[d],u=C.du[d];let tok=0;tf.forEach(v=>tok+=v);
+  const days=m.from&&m.to?Math.round((new Date(m.to)-new Date(m.from))/864e5)+1:'';
+  return{'Hujjat nomi':m.name,'Holati':'asosiy korpus','Korpusdagi tartib raqami':d+1,'Manba turi':m.type,'Kanal':m.kanal,'Havola':m.url,
+   'Toʻplangan davr':m.from&&m.to?m.from+' — '+m.to:'','Matn hajmi (UTF-8)':(m.bytes/1024).toFixed(1)+' KB',
+   'Gap raqamlari (indeksda)':u.length?'#'+(u[0]+1)+' — #'+(u[u.length-1]+1):'','Yozuv':m.sc,'Gaplar soni':u.length,'Soʻzlar soni':tok,
+   'Noyob soʻzlar':tf.size,'Oʻrt. gap uzunligi':u.length?+(tok/u.length).toFixed(2):0,'Leksik xilma-xillik (TTR)':tok?+(tf.size/tok).toFixed(3):0,'Davr uzunligi (kun)':days};}
+const FLT={type:'',kanal:'',sc:'',from:'',to:''};
+function allowed(){const s=new Set();C.meta.forEach((m,i)=>{if(FLT.type&&m.type!==FLT.type)return;if(FLT.kanal&&m.kanal!==FLT.kanal)return;if(FLT.sc&&m.sc!==FLT.sc)return;
+  if(FLT.from&&m.to&&m.to<FLT.from)return;if(FLT.to&&m.from&&m.from>FLT.to)return;s.add(i);});return s;}
+V.meta=()=>{if(!C)return need();
+  const uq=k=>[...new Set(C.meta.map(m=>m[k]).filter(Boolean))];
+  const sel=(k,lab)=>`<label>${lab}: <select id="f_${k}" onchange="setF()"><option value="">hammasi</option>${uq(k).map(v=>`<option${FLT[k]===v?' selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
+  const rows=[...allowed()].map(i=>{const o=metaOf(i);return `<tr class="cl" style="cursor:pointer" onclick="mdet(${i})"><td>${i+1}</td><td class="noa">${esc(o['Hujjat nomi'])}</td><td>${esc(o['Manba turi'])}</td><td>${esc(o['Kanal'])}</td><td>${esc(o['Toʻplangan davr'])}</td><td>${o['Matn hajmi (UTF-8)']}</td><td>${o['Gaplar soni']}</td><td>${fmt(o['Soʻzlar soni'])}</td><td>${o['Leksik xilma-xillik (TTR)']}</td></tr>`;}).join('');
+  return `<div class="row">${sel('type','Manba turi')}${sel('kanal','Kanal')}${sel('sc','Yozuv')}<label>Davr: <input type="date" id="f_from" value="${FLT.from}" onchange="setF()"> — <input type="date" id="f_to" value="${FLT.to}" onchange="setF()"></label><button class="q" onclick="clrF()">Tozalash</button></div>
+  <div class="sc"><table><tr><th>№</th><th>Hujjat</th><th>Manba</th><th>Kanal</th><th>Davr</th><th>Hajm</th><th>Gap</th><th>Soʻz</th><th>TTR</th></tr>${rows}</table></div>
+  <p class="mut">Koʻrsatilgan: ${allowed().size} / ${C.names.length} hujjat</p>
+  <div id="md"></div><div class="row"><button class="p" onclick="dlMeta()">Metadatani Excelga</button></div>`;};
+function setF(){['type','kanal','sc'].forEach(k=>FLT[k]=$('f_'+k).value);FLT.from=$('f_from').value;FLT.to=$('f_to').value;show('meta');}
+function clrF(){Object.keys(FLT).forEach(k=>FLT[k]='');show('meta');}
+function mdet(i){const o=metaOf(i);
+  $('md').innerHTML='<div class="card"><h3>Manba va fayl</h3><table>'+Object.entries(o).map(([k,v])=>{
+    let c=esc(v);if(k==='Hujjat nomi')c='<b class="noa">'+c+'</b>';else if(k==='Holati')c='<span class="chp">'+c+'</span>';
+    else if(k==='Havola'&&v)c=`<a href="${esc(v)}" target="_blank" rel="noopener">${c}</a>`;return `<tr><td class="mut">${k}</td><td>${c}</td></tr>`;}).join('')+'</table></div>';}
+function dlMeta(){const cols=Object.keys(metaOf(0));xl('metadata.xlsx',[['Metadata',cols,[...C.meta.keys()].map(i=>cols.map(k=>metaOf(i)[k]))]]);}
+
+/* ---------- alifbo oʻgirgich ---------- */
+V.alifbo=()=>`<div class="row"><select id="ad"><option value="c2l">Kirill → hozirgi lotin</option><option value="c2n">Kirill → yangi alifbo</option><option value="l2n">Hozirgi lotin → yangi alifbo</option><option value="n2l">Yangi alifbo → hozirgi lotin</option></select><button class="p" onclick="runConv()">Oʻgirish</button><button class="q" onclick="cpOut()">Nusxa</button></div>
+<div class="cv"><textarea id="ai" placeholder="Matnni shu yerga yozing yoki qoʻying"></textarea><textarea id="ao" readonly placeholder="Natija"></textarea></div>
+<div class="card"><h3>Fayllarni oʻgirish</h3><p class="mut">Fayl turi: .txt yoki .zip</p>
+<div class="row">${fpick('cf','.txt,.zip',1,'Fayl tanlash')}<button class="p" onclick="convFiles()">Oʻgirib ZIP qilib yuklab olish</button><span id="cm" class="mut"></span></div></div>`;
+const conv=(d,s)=>d==='c2l'?cyr(s,'lat'):d==='c2n'?cyr(s,'new'):d==='l2n'?toNew(norm(s)):toLat(s);
+function runConv(){$('ao').value=conv($('ad').value,$('ai').value);}
+function cpOut(){if(navigator.clipboard)navigator.clipboard.writeText($('ao').value);}
+async function convFiles(){const f=[...$('cf').files];if(!f.length){$('cm').textContent='Avval fayl tanlang';return;}
+  const docs=await readFiles(f);if(!docs.length){$('cm').textContent='TXT fayl topilmadi';return;}
+  const d=$('ad').value,z=new JSZip();docs.forEach(([n,t])=>z.file(n,conv(d,t)));
+  const b=await z.generateAsync({type:'blob'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ogirilgan_'+d+'.zip';a.click();$('cm').textContent=docs.length+' ta fayl oʻgirildi';}
+
+const fpick=(id,acc,mul,lab)=>`<label class="fb"><input type="file" id="${id}" accept="${acc}" ${mul?'multiple':''} hidden onchange="fnm(this)"><span>${lab}</span><em id="${id}n" class="noa">Fayl tanlanmagan</em></label>`;
+function fnm(e){$(e.id+'n').textContent=e.files.length?(e.files.length>1?e.files.length+' ta fayl':e.files[0].name):'Fayl tanlanmagan';}
+function show(v){CUR=v;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('ttl').textContent=TITLES[v];$('v').innerHTML=V[v]();if(I[v])I[v]();
 }
@@ -374,7 +477,7 @@ function ctx(b,id){const box=b.closest('.hit').querySelector('.cx'),u=C.units[id
   box.innerHTML=side(-1)+side(1)||'Qoʻshni gaplar yoʻq';box.hidden=false;}
 function cp(b){const t=b.closest('.hit').querySelector('.hb').textContent;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Nusxalandi';setTimeout(()=>b.textContent='Nusxa',1200)}).catch(()=>{});}
-const IC={korpus:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+const IC={meta:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>',alifbo:'<path d="M4 7h9M8.5 4v3c0 5-2 8-5 10M5.5 11c1.5 2 3.5 3.5 6 4.5"/><path d="m14 20 4-10 4 10M15.5 16.5h5"/>',korpus:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
 stat:'<path d="M5 20V11M12 20V5M19 20v-6"/>',lugat:'<path d="M5 6h14M5 12h14M5 18h9"/>',
 ngram:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
 lemma:'<path d="M20 4C9 4 5 8 5 14c0 3 2 6 6 6 6 0 9-5 9-16zM4 21c2-5 5-8 9-10"/>',
@@ -382,10 +485,14 @@ tfidf:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
 qidiruv:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 yoriq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
 haqida:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'};
-$('nav').innerHTML=[['Asosiy',['korpus','stat','lugat','ngram','lemma','tfidf','qidiruv']],['Yordam',['yoriq','haqida']]].map(([l,a])=>
+$('nav').innerHTML=[['Asosiy',['korpus','meta','stat','lugat','ngram','lemma','tfidf','qidiruv']],['Vositalar',['alifbo']],['Yordam',['yoriq','haqida']]].map(([l,a])=>
   `<div class="lab" style="padding-left:8px">${l}</div>`+a.map(v=>`<button data-v="${v}"><svg class="ic" viewBox="0 0 24 24">${IC[v]}</svg>${TITLES[v]}</button>`).join('')).join('');
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-show('korpus');
+$('tg').onclick=()=>applyTheme(document.documentElement.dataset.th==='dark'?'light':'dark');
+document.querySelectorAll('#ab button').forEach(b=>b.onclick=()=>setAlpha(b.dataset.a));
+new MutationObserver(()=>{if(ALPHA==='new')walkAll();}).observe(document.body,{childList:true,subtree:true});
+let t0='light',a0='lat';try{t0=localStorage.getItem('cz_t')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');a0=localStorage.getItem('cz_a')||'lat';}catch(e){}
+applyTheme(t0);show('korpus');if(a0==='new')setAlpha('new');
 </script>
 </body>
 </html>
